@@ -1,0 +1,18 @@
+env_id: ???
+observation_type: Image
+anomaly_onset: random 
+
+train:
+  data_dir: ${paths.data_dir}
+  data_id: Anomaly-Gym-Datasets
+  dataset_type: Episode
+  observation_type: ${data.observation_type}
+  batch_size: 1
+
+test:
+  data_dir: ${paths.data_dir}
+  data_id: Anomaly-Gym-Datasets
+  dataset_type: Episode
+  observation_type: ${data.observation_type}
+  batch_size: 1
+  anomaly_splits: ["tiny", "strong"]

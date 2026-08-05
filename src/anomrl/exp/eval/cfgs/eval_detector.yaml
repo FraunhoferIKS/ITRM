@@ -1,0 +1,38 @@
+defaults:
+  - _self_
+  - data: default_data
+  - trainer: default_trainer
+  - detector: ???
+
+callbacks: {}
+hydra:
+  run:
+    dir: ${paths.logs}
+
+paths:
+  model_registry: ${oc.env:PROJECT_ROOT}/.data/model_registry
+  results: ${oc.env:PROJECT_ROOT}/.data/results/eval_results/${tags.experiment_name}/${tags.run_name}/${run.timestamp}
+  logs: ${oc.env:PROJECT_ROOT}/.data/logs/run_logs/${tags.experiment_name}/${tags.run_name}/${run.timestamp}
+  data_dir: ${oc.env:PROJECT_ROOT}/data
+
+mlflow:
+  parent_run_id: null
+  tracking_uri: null
+
+tags:
+  model_tag: ???
+  detector_tag: ???
+  experiment_name: train_eval_detector
+  run_name: ${tags.detector_tag}/${tags.model_tag}/${tags.env_id}
+  env_id: ${data.env_id}
+  data_id: ${data.train.data_id}
+  data_type: ${data.train.observation_type}
+  detector_cls: ${detector.cls}
+  model_id: ${tags.model_tag}_${tags.data_id}_${data.env_id}
+
+run:
+  seed: 42
+  timestamp: ${now:%Y-%m-%dT%H:%M:%S.%f}
+
+save_model: true
+load_model: true
