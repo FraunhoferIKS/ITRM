@@ -22,10 +22,10 @@ logger = logging.getLogger(__name__)
 
 
 class BaseDetector(ABC):
-    def __init__(self, observation_shape: tuple[int, ...], action_shape: tuple[int, ...], device: str = "cpu"):
+    def __init__(self, observation_shape: tuple[int, ...], action_shape: tuple[int, ...], device: str | None = None):
         self.observation_shape = observation_shape
         self.action_shape = action_shape
-        self.device = device
+        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
 
     @abstractmethod
     def fit(self, data_module: RLDataModule, trainer_cfg: dict, callback_cfg: dict) -> None: ...
@@ -56,7 +56,7 @@ class TorchModelDetector(BaseDetector):
         observation_shape: tuple[int, ...],
         action_shape: tuple[int, ...],
         model_cfg: dict | None = None,
-        device: str = "cuda",
+        device: str | None = None,
     ):
         super().__init__(observation_shape=observation_shape, action_shape=action_shape, device=device)
         self.model = self.model_class(
