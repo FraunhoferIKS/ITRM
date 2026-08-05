@@ -1,6 +1,6 @@
 # Imagining Trajectories for Anomaly Detection in Reinforcement Learning from Images (ITRM)
 
-
+Code repository for the paper: "Imagining Trajectories for Anomaly Detection in Reinforcement Learning from Images"
 
 ### Installation
 
@@ -46,3 +46,19 @@ uv run train_eval data.env_id=SAP-Goal0 detector=itrm
 - see `src/anomrl/exp/eval/train_eval_detector.py` for more details
 
 - see `src/anomrl/exp/eval/cfgs` for all available options and configurations.
+
+
+
+# Disclaimer
+This software was solely developed for and published as part of the publication cited above. It will neither be maintained nor monitored in any way.
+
+# Citing
+
+If you find our work useful in your research, please consider citing:
+
+    @article{haider2026imagining,
+        author  = {Haider, Tom and Roscher, Karsten and G{\"u}nnemann, Stephan},
+        title   = {Imagining Trajectories for Anomaly Detection in Reinforcement Learning from Images},
+        journal = {Machine Learning},
+        year    = {2026}
+    }
