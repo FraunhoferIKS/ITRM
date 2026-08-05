@@ -8,7 +8,7 @@
 - Recommended OS: Ubuntu 24.04
 - Recommended Hardware: Nvidia-GPU with at least 24GB of GPU-Memory, e.g.  RTX 3090 or later
 
-we recommend using uv(https://docs.astral.sh/uv/). If you don't have it, install it with: 
+we recommend using [uv](https://docs.astral.sh/uv/). If you don't have it, install it with: 
 
     $ curl -LsSf https://astral.sh/uv/install.sh | sh
 
@@ -19,22 +19,19 @@ we recommend using uv(https://docs.astral.sh/uv/). If you don't have it, install
 #### Get the data
 
 
-download the Anomaly-Gym datasets [here](https://owncloud.fraunhofer.de/index.php/s/2w5gQkbVfYa8MmQ), e.g. via command line:
+download the Anomaly-Gym datasets [here](https://huggingface.co/datasets/Fraunhofer-IKS/Anomaly-Gym), e.g. via command line:
 
-    curl -L -J -O "https://owncloud.fraunhofer.de/index.php/s/2w5gQkbVfYa8MmQ/download"
+    hf download Fraunhofer-IKS/Anomaly-Gym --repo-type dataset --local-dir data/Anomaly-Gym-Datasets
     
-unzip the datasets:
-    
-    tar -xvf anomaly_gym_datasets.tar.gz -C data/
 
-after unzipping, the data folder should look like this:
+after downloading, the data folder should look like this:
 
 ```
-data
-└── anomaly_gym_datasets
-    └── TQC-onset_random-seed_10000
-        ├── CAR-LaneKeep
-        └── ....
+./data
+└── Anomaly-Gym-Datasets
+    ├── CAR-LaneKeep
+    ├── MJC-CartpoleSwingup
+    └── ....
 ```
 
 # Training and evaluating detectors
