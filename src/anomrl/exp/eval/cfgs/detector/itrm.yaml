@@ -1,0 +1,50 @@
+# @package _global_
+detector:
+  cls: ItrmDetector
+  cfg:
+    rollout_type: deterministic
+    latent_feature: combined
+    model_cfg:
+      rssm_cfg:
+        distribution_type: normal
+        distribution_size: 50
+        deterministic_size: 200 
+        recurrent_hidden_size: 400
+        transition_hidden_size: 100
+        representation_hidden_size: 100
+        embed_obs_size: 2048
+      loss_cfg:
+        free_nats: 1.0
+        kl_loss_scale: 1.0
+
+    n_neighbors: 1
+    metric: l1
+
+save_model: true
+load_model: true
+
+tags:
+  detector_tag: itrm
+  model_tag: rssm_normal
+
+data:
+  observation_type: Image
+  train:
+    batch_size: 1
+    dataset_type: Episode
+
+  test:
+    batch_size: 10
+
+trainer:
+  max_epochs: 200
+  val_every_n_epochs: 20
+  optimizer_cfg:  
+    lr: 0.0005
+    weight_decay: 1.0e-06
+    lr_schedule: None
+    warmup_epochs: 0
+  save_best_checkpoint: false
+  save_last_checkpoint: false
+  save_val_checkpoints: false
+

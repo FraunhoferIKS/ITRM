@@ -1,0 +1,10 @@
+log_dir: ${paths.logs}
+max_epochs: 100
+val_every_n_epochs: 20
+save_best_checkpoint: true
+save_last_checkpoint: false
+optimizer_cfg:
+  lr: 0.001
+  weight_decay: 1e-6
+  lr_schedule: None
+  warmup_epochs: 0

@@ -1,0 +1,19 @@
+# @package _global_
+detector:
+  cls: KnnResNetDetector
+  cfg: {}
+
+data:
+  observation_type: Image
+  train:
+    batch_size: 1
+    normalize: false
+  test:
+    batch_size: 1
+    normalize: false
+
+
+tags:
+  model_tag: res_knn
+  detector_tag: res_knn
+
