@@ -3,7 +3,7 @@
 # Fraunhofer-Institut für Kognitive Systeme IKS. All rights reserved.
 # This software is subject to the terms and conditions of the GNU GPLv2 (https://www.gnu.de/documents/gpl-2.0.de.html).
 #
-# Contact: tom.haider@iks.fraunhofer.de
+# Contact: karsten.roscher@iks.fraunhofer.de
 # ----------------------------------------------------------------------------------------------------------------------
 # %%
 from abc import abstractmethod
